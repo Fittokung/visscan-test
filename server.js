@@ -1,12 +1,14 @@
+require('dotenv').config(); // โหลดค่าจากไฟล์ .env เข้าสู่ process.env
 const express = require('express');
 const app = express();
 
-// 🚩 VULNERABLE: Hardcoded Secret (VisScan should detect this)
-const AWS_ACCESS_KEY = "AKIAIMNO789ABCDEF123";
-const DB_PASSWORD = "super-secret-password-123";
+// ✅ FIXED: ดึงค่าจาก Environment Variables
+const AWS_ACCESS_KEY = process.env.AWS_ACCESS_KEY;
+const DB_PASSWORD = process.env.DB_PASSWORD;
 
 app.get('/', (req, res) => {
-  res.send('Hello VisScan! System is running.');
+  // ตรวจสอบเบื้องต้นว่าค่ามาไหม (ห้าม log password จริงใน production นะครับ)
+  res.send('System is running safely with environment variables.');
 });
 
 app.listen(3000, () => {
